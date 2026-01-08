@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navbar-bg-light: #ffffff;
+    --navbar-bg-dark: #0B0C0F;
+    --navbar-text-light: #000000;
+    --navbar-text-dark: #ffffff;
+    --navbar-border: #e5e7eb;
+    --navbar-border-dark: #16181D;
+    
+    /* Destructive foreground color */
+    --destructive-foreground: oklch(1 0 0);
+    --color-destructive-foreground: var(--destructive-foreground);
+  }
+
+  [data-theme="dark"] {
+    --navbar-bg: var(--navbar-bg-dark);
+    --navbar-text: var(--navbar-text-dark);
+    --navbar-border: var(--navbar-border-dark);
+    
+    /* Destructive foreground color for dark mode */
+    --destructive-foreground: oklch(1 0 0);
+  }
+
+  [data-theme="light"] {
+    --navbar-bg: var(--navbar-bg-light);
+    --navbar-text: var(--navbar-text-light);
+    --navbar-border: var(--navbar-border);
+  }
+}
+
+@layer components {
+  .navbar-dropdown {
+    @apply absolute rounded-[14px] border backdrop-blur-md;
+  }
+
+  .navbar-sticky {
+    @apply sticky top-0 z-40;
+  }
+
+  .navbar-menu-item {
+    @apply relative whitespace-nowrap text-sm transition-colors;
+  }
+
+  .navbar-dropdown-item {
+    @apply relative flex items-center overflow-hidden rounded-[14px] p-2 transition-colors;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
